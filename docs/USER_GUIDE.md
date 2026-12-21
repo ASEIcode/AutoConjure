@@ -1,4 +1,4 @@
-# AutoConjure 1.16.2 (WoW Forever)
+# AutoConjure user guide (WoW Forever)
 
 **Built for World of Warcraft: Forever only.** Not tested on Retail or Classic; it may not work there.
 

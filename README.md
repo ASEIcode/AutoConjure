@@ -53,7 +53,7 @@ The CurseForge page is [here](https://www.curseforge.com/wow/addons/autoconjure)
    `World of Warcraft\_forever_\Interface\AddOns\AutoConjure\AutoConjure.toc`.
 3. At the character screen, click AddOns and make sure AutoConjure is ticked.
 
-Full instructions and every command are in [AutoConjure/README.md](AutoConjure/README.md), or type `/conjure help` in game.
+Full instructions and every command are in [docs/USER_GUIDE.md](docs/USER_GUIDE.md), or type `/conjure help` in game.
 
 ## How this was built
 
@@ -68,6 +68,16 @@ AutoConjure was built in a **Claude project using [Claude Code](https://claude.c
 - **Managed the releases**, the changelog and the CurseForge launch.
 
 The full story, with a version timeline and debugging case studies, is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `AutoConjure.toc`, `*.lua` | The addon itself (installed as the `AutoConjure` folder) |
+| `CHANGELOG.md` | Every version from 1.0 |
+| `docs/USER_GUIDE.md` | Full user guide and every command |
+| `docs/DEVELOPMENT.md` | How it was built: timeline and debugging case studies |
+| `assets/` | Logo |
 
 ## Roadmap
 
