@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/wow/addons/autoconjure">CurseForge</a> ·
-  <a href="https://github.com/ASEIcode/AutoConjure/releases/latest">Download</a> ·
+  <a href="https://www.curseforge.com/wow/addons/autoconjure">Download</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="docs/DEVELOPMENT.md">How it was built</a>
 </p>
@@ -52,7 +52,9 @@ AutoConjure never casts on its own. Every cast comes from you scrolling the whee
 
 ## Install
 
-1. Download the zip from [Releases](https://github.com/ASEIcode/AutoConjure/releases/latest) or CurseForge.
+AutoConjure is distributed through [CurseForge](https://www.curseforge.com/wow/addons/autoconjure). The page is pending approval, so it may not be downloadable yet. This repository holds the source and version history.
+
+1. Download AutoConjure from [CurseForge](https://www.curseforge.com/wow/addons/autoconjure).
 2. Delete any old `AutoConjure` folder, then unzip so you have
    `World of Warcraft\_forever_\Interface\AddOns\AutoConjure\AutoConjure.toc`.
 3. At the character screen, click AddOns and make sure AutoConjure is ticked.
@@ -100,7 +102,7 @@ AutoConjure was built in a **Claude project using [Claude Code](https://claude.c
 - **Specified the test tooling** (`/conjure test` and `/conjure report`) after spotting how much time manual retesting cost.
 - **Tested every build in game** on WoW Forever, where the addon API differs from Classic in ways no documentation covered.
 - **Found and reported bugs**, including a keybind lock-up that broke the Escape menu, buffs landing on NPCs, a setup screen that thought it was finished, and food quietly resetting to 20.
-- **Managed the releases**, the changelog and the CurseForge submission.
+- **Managed versions, the changelog and the CurseForge submission.**
 
 The full story, with a version timeline and debugging case studies, is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
@@ -125,7 +127,7 @@ Planned, not built, and no dates.
 ### CI and releases (planned)
 
 - A luacheck lint check on every pull request.
-- Pushing a version tag builds the zip and publishes it to GitHub Releases and CurseForge.
+- Pushing a version tag builds the zip and publishes it to CurseForge.
 - A weekly check of WoW Forever patch notes for changes that could break the addon.
 - One source of truth for the version number.
 

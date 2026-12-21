@@ -1,6 +1,6 @@
 # How AutoConjure was built
 
-AutoConjure went from idea to a public CurseForge release in a series of short build, test and fix loops. It was built in a Claude project with Claude Code: Claude wrote the Lua, and I (ASEIcode) set the requirements, made the design calls, tested every build in game and reported what broke.
+AutoConjure went from idea to a CurseForge submission in a series of short build, test and fix loops. It was built in a Claude project with Claude Code: Claude wrote the Lua, and I (ASEIcode) set the requirements, made the design calls, tested every build in game and reported what broke.
 
 This page covers how we worked, a version timeline, and the bugs worth learning from.
 
@@ -37,7 +37,7 @@ Two rules came out of this early on and shaped the whole project:
 | 1.2 | The wheel is always given back (done, stop, 45 s idle, combat, reload). |
 | 1.3–1.5 | Errors shown in chat. Fixed a crash because Forever hides mana from addons. Counting by item name. `/conjure debug`. |
 | 1.6–1.7 | Buff check: Arcane Intellect and chosen armor at best rank. Stock counts at start. |
-| 1.8 | **Recounts bags after every cast with live progress** (case study 5). Two-line on-screen prompt. Logging tools. |
+| 1.8 | **Fixed the counter freezing** (case study 5). Two-line on-screen prompt. Logging tools. |
 | 1.9–1.10 | Final drink step, Evocation on wheel-up, out-of-mana warning and pause. |
 | 1.11 | Fixed overshooting food and gems (bag event timing on Forever). |
 | 1.12 | Waits out the global cooldown after instant buffs. Quiet by default. |
@@ -87,13 +87,13 @@ The full list is in [CHANGELOG.md](../CHANGELOG.md).
 - **Fix:** the old migration was removed.
 - **Lesson:** migrations outlive the reason they were written. Remove or version them once their job is done.
 
-### 5. Conjuring a fixed batch instead of up to the target (1.7 to 1.8)
+### 5. Conjuring past the target (1.4 to 1.8.x)
 
-- **Symptom:** the addon made a set number of items instead of topping up. With 20 water in the bags and a target of 40, it made another 40, for 60 in total.
-- **How it was found:** I diagnosed it from the counts in my bags: the code made a fixed amount without checking what I already had after each cast.
-- **Cause:** the target was treated as a batch size, and bags weren't recounted between casts.
-- **Fix:** at my request, the addon now recounts bags after every cast, shows live progress on screen (for example "12 / 30"), and stops at the target.
-- **Lesson:** a target is a ceiling, not a quantity to produce. Check state after every step.
+- **Symptom:** the addon didn't top up to the target. It ignored food already in my bags and ended with 60 food. Later, with a target of 40, the on-screen counter stuck at 20 / 40 while it kept casting.
+- **How it was found:** I spotted the overshoot pattern and described it as the addon not re-checking stock after each cast. I asked for a check after every cast, live progress on screen and a hard stop at the target. When the counter then stuck, I turned on logging and sent screenshots of the logged runs.
+- **Cause:** the addon did recount after each cast, but Forever reports the food cast under a different spell ID from the spellbook, so it was counting the wrong food item. My logged test data pinned this down.
+- **Fix:** 1.5 matched items by name, 1.7 added the live "12 / 30" counter, and 1.8 credited each cast to the spell bound to the wheel. Logging (`/conjure log`) was added in 1.8.1, and the logged runs drove the remaining fixes in 1.8.x and 1.9.
+- **Lesson:** a target is a ceiling, not a batch size. And when the numbers look wrong, log what the game actually reports before trusting what the docs say it should.
 
 ### Forever-specific discoveries
 
