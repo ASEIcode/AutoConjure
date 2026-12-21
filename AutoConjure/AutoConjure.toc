@@ -1,0 +1,11 @@
+## Interface: 16001, 16002
+## Title: AutoConjure
+## Notes: WoW Forever only. Mage resupply: /conjure, then scroll the mouse wheel down to conjure water, food, mana gems and buffs.
+## Author: ASEIcode
+## Version: 1.16.2
+## SavedVariables: AutoConjureDB
+## SavedVariablesPerCharacter: AutoConjureCharDB
+
+AutoConjure.lua
+Setup.lua
+Minimap.lua
