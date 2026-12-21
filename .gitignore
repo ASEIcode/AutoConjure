@@ -6,6 +6,6 @@ desktop.ini
 .vscode/
 .idea/
 
-# Release builds (attach zips to GitHub Releases instead)
+# Release builds (published on CurseForge, not committed)
 *.zip
 dist/
