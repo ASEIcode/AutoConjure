@@ -1,4 +1,4 @@
--- AutoConjure 1.16.2 for WoW Forever (interface 16001)
+-- AutoConjure 1.16.3 for WoW Forever (interface 16001)
 -- Type /conjure out of combat, then scroll the mouse wheel down. Each scroll casts
 -- the next thing you need: water, then food, then every mana gem you know,
 -- then Arcane Intellect and your armor if they're missing or not your best rank.
@@ -886,7 +886,7 @@ end
 
 function Refresh()
     local ok, err = pcall(RefreshInner)
-    if not ok then Print("|cffff4040Error:|r " .. tostring(err) .. "  (please send this to Claude)") end
+    if not ok then Print("|cffff4040Error:|r " .. tostring(err) .. "  (please report this at github.com/ASEIcode/AutoConjure/issues)") end
 end
 
 local function Start(newMode)
@@ -1407,7 +1407,7 @@ Finished = function(finished, nothingToDo)
     elseif mode == "stock" and testStage == "running" then
         testStage = nil
         logging = false
-        Toast("Test finished. Copy the report and send it to Claude.")
+        Toast("Test finished. Copy the report and post it on the AutoConjure GitHub issues page.")
         ShowReport(historyMark)
     end
 end
@@ -1481,7 +1481,7 @@ ShowLoginAlert = function()
 end
 
 -- Shared with Setup.lua (the setup wizard / options window).
-ns.VERSION = "1.16.2"
+ns.VERSION = "1.16.3"
 ns.ShowHelp = ShowHelp
 ns.IsRunning = function() return active end
 ns.StopRun = function() if active then Stop("AutoConjure stopped.") return true end end

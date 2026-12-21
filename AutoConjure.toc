@@ -2,7 +2,7 @@
 ## Title: AutoConjure
 ## Notes: WoW Forever only. Mage resupply: /conjure, then scroll the mouse wheel down to conjure water, food, mana gems and buffs.
 ## Author: ASEIcode
-## Version: 1.16.2
+## Version: 1.16.3
 ## SavedVariables: AutoConjureDB
 ## SavedVariablesPerCharacter: AutoConjureCharDB
 

@@ -102,14 +102,14 @@ On (the default) means Evocation is used everywhere. Auto means it's used in the
 | `/conjure reset` | Back to defaults |
 | `/conjure help` | List the commands |
 | `/conjure log on` / `off` | Detailed step-by-step log in chat, for sending feedback. Off by default and switches itself off when you reload or log out |
-| `/conjure debug` | Show what it found (spells, ranks, counts). Paste this to Claude if something is wrong |
+| `/conjure debug` | Show what it found (spells, ranks, counts). Include this in a bug report if something is wrong |
 
 Settings are saved per character.
 
 ## If something doesn't work
 - Scrolling only zooms the camera: type `/conjure` first, and keep the pointer over the game world.
-- Nothing happens on scroll: type `/conjure debug` and send Claude a screenshot of the chat. You can also try `/conjure stop`, `/conjure key F`, `/conjure`, then press F.
-- It keeps making water past the target: the item name differs on Forever. It learns the right item after the first cast. If it still overshoots, type `/conjure reset` and tell Claude.
+- Nothing happens on scroll: type `/conjure debug` and post a screenshot of the chat in a [GitHub issue](https://github.com/ASEIcode/AutoConjure/issues). You can also try `/conjure stop`, `/conjure key F`, `/conjure`, then press F.
+- It keeps making water past the target: the item name differs on Forever. It learns the right item after the first cast. If it still overshoots, type `/conjure reset` and open a [GitHub issue](https://github.com/ASEIcode/AutoConjure/issues).
 - Uses English spell names, so it needs an English game client.
 
 ## Why it needs scrolling
@@ -122,6 +122,6 @@ Blizzard only lets a spell be cast from a real key press or mouse action. No add
 2. Scroll the mouse wheel down. Each scroll does one step: removes a buff, conjures, or deletes a stack, until your bags match exactly. Logging turns on by itself.
 3. When the set-up is done, a pop-up asks you to top up your mana first (addons can't read your mana, so you confirm it). If you have conjured water, one scroll down drinks it. When your mana bar is full, click **Start test**.
 4. Scroll the mouse wheel down for the normal run. No typing needed.
-5. At the end a window opens with a full report. Press Ctrl+A, then Ctrl+C, and paste it to Claude.
+5. At the end a window opens with a full report. Press Ctrl+A, then Ctrl+C, and paste it into a [GitHub issue](https://github.com/ASEIcode/AutoConjure/issues).
 
 Deleting items needs a real key or mouse press, so it always happens one stack per scroll.

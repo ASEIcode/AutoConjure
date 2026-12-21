@@ -1,5 +1,8 @@
 # AutoConjure changelog
 
+## 1.16.3
+- The test-finished message and the error message now point to the GitHub issues page for bug reports. No other changes.
+
 ## 1.16.2 (20 Dec 2026)
 - Left-clicking the minimap button while AutoConjure is running now stops it and gives your mouse wheel back (same as `/conjure stop`). The tooltip shows which one a click will do.
 
